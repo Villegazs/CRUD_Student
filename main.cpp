@@ -6,52 +6,70 @@
 
 using namespace std;
 
-
+Student* enterID(Student* head) {
+    string id;
+    cout << "Enter student ID: ";
+    getline(cin, id);
+    return searchStudent(head, id);
+}
 int main() {
-    vector<Student> students;
+    Student* head = nullptr; //The start of our list
     bool inMenu = true;
-    loadFromFile(students);
+
+    loadFromFile(head);
+
     while (inMenu) {
         cout << "1. Create student" << endl;
         cout << "2. Show All" << endl;
         cout << "3. Search student" << endl;
         cout << "4. Update student" << endl;
         cout << "5. Delete student" << endl;
-        cout << "6. Back" << endl;
+        cout << "6. Back" << endl;\
+
         int option;
         cin >> option;
         cin.ignore();
         switch (option) {
-            case 1:
-                students.push_back(createStudent());
+            case 1: {
+                Student* newStudent = createStudent();
+                addStudent(head, newStudent);
                 break;
+            }
 
             case 2:
-                sort(students.begin(), students.end(), compareByName);
-                for (Student &s : students) {
-                    s.displayRecord();
-                }
+                displayAll(head);
             break;
 
             case 3: {
-                int indexStudent = searchStudent(students);
-                cout << "Student found at index: " << indexStudent << endl;
+                Student* foundStudent = enterID(head);
+                if (foundStudent != nullptr) {
+                    foundStudent->displayRecord();
+                } else {
+                    cout << "Student not found" << endl;
+                }
                 break;
             }
             case 4: {
-                int indexStudent = searchStudent(students);
-                if (indexStudent == -1) break;
-                updateStudent(students[indexStudent]);
+                Student* foundStudent = enterID(head);
+                if (foundStudent != nullptr) {
+                    updateStudent(foundStudent);
+                } else {
+                    cout << "Student not found" << endl;
+                }
                 break;
             }
             case 5: {
-                int indexStudent = searchStudent(students);
-                deleteStudent(students, indexStudent);
+                Student* foundStudent = enterID(head);
+                if (foundStudent != nullptr) {
+                    deleteStudent(head, foundStudent->idNumber);
+                } else {
+                    cout << "Student not found" << endl;
+                }
             }
 
                 break;
             case 6:
-                saveToFile(students);
+                saveToFile(head);
                 inMenu = false;
                 break;
             default:

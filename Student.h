@@ -15,18 +15,21 @@ public:
     std::string phoneNumber;
     std::string idNumber;
 
+    Student *next; // Pointer to the next student (for linked list, if needed)
+
     Student(std::string n, int a, std::string p, std::string id);
 
     void displayRecord() const;
 };
 
-Student createStudent();
-int searchStudent(const std::vector<Student> &students);
-void deleteStudent(std::vector<Student> &students, int index);
-void updateStudent(Student &s);
-bool compareByName(const Student &s1, const Student &s2);
-void saveToFile(const std::vector<Student> &students);
-void loadFromFile(std::vector<Student> &students);
+Student* createStudent(); // Returns a pointer to a new Student
+void addStudent(Student* &head, Student* newStudent);
+void displayAll(Student* head);
+Student* searchStudent(Student* head, std::string id);
+void deleteStudent(Student* &head, std::string id);
+void updateStudent(Student* s);
+void saveToFile(Student* head);
+void loadFromFile(Student* &head);
 
 #endif //CRUD_STUDENT_STUDENT_H
 

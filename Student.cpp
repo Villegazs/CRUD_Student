@@ -13,13 +13,15 @@ Student::Student(string n, int a, string p, string id)
     age = a;
     phoneNumber = p;
     idNumber = id;
+
+    next = nullptr; // Starts disconnected
 }
 
 void Student::displayRecord() const {
     cout << "Name: " << name << ", Age: " << age << ", Phone: " << phoneNumber << ", ID: " << idNumber << endl;
 }
 
-Student createStudent() {
+Student* createStudent() {
     string n, p, id;
     int a;
     cout << "Enter name: ";
@@ -32,54 +34,84 @@ Student createStudent() {
     cin >> id;
     cin.ignore();
 
-    Student s(n, a, p, id);
-    return s;
+    // "new" creates the object on the Heap and returns its address
+    return new Student(n, a, p, id);
 }
 
-int searchStudent(const vector<Student> &students) {
-    cout << "Enter student ID: ";
-    string id;
-    getline(cin, id);
-    for (int i = 0; i < students.size(); i++) {
-        if (students[i].idNumber == id) {
-            int index = i;
-            cout << "Student found: ";
-            students[i].displayRecord();
-            return index;
+void addStudent(Student* &head, Student* newStudent) {
+    newStudent->next = head; // Point new guy to the old first guy
+    head = newStudent;       // Update head to be the new guy
+}
+void displayAll(Student* head) {
+    Student* current = head;
+    while (current != nullptr) {
+        current->displayRecord();
+        current = current->next;
+    }
+}
+Student* searchStudent(Student* head, string id) {
+    Student* current = head;
+    while(current != nullptr) {
+        if (current->idNumber == id) {
+            cout << "Student found" << endl;
+            return current;
         }
+        current = current->next;
+    }
+    return nullptr;
+}
+
+void deleteStudent(Student* &head, string id) {
+    if (head == nullptr) return;
+
+    // Case 1
+    if (head->idNumber == id) {
+        Student* temp = head;
+        head = head->next;
+        delete temp; // Free the memory
+        cout << "Student deleted" << endl;
+        return;
+    }
+
+    Student* current = head;
+    while (current->next != nullptr) {
+        if (current->next->idNumber == id) {
+            Student* temp = current->next;
+            current->next = current->next->next;
+            delete temp; // Free the memory
+            cout << "Student deleted" << endl;
+            return;
+        }
+        current = current->next;
     }
     cout << "Student not found" << endl;
-    return -1;
 }
 
-void deleteStudent(vector<Student> &s, int index) {
-    if (index < 0 || index >= s.size())  return;
-    s.erase(s.begin() + index);
-    cout << "Student deleted" << endl;
-}
 
-void updateStudent(Student &s) {
+void updateStudent(Student* s) {
     cout << "Enter new name: ";
-    getline(cin, s.name);
+    getline(cin, s->name); // use -> for pointers
     cout << "Enter new age: ";
-    cin >> s.age;
+    cin >> s->age;
     cout << "Enter new phone number: ";
-    cin >> s.phoneNumber;
+    cin >> s->phoneNumber;
     cin.ignore();
 }
 bool compareByName(const Student &s1, const Student &s2) {
     return s1.name < s2.name; // String comparison handles A-Z logic automatically!
 }
-void saveToFile(const vector<Student> &students) {
+void saveToFile(Student* head) {
     ofstream outfile("students.txt");
-    for (const Student &s : students) { // Added 'const' & '&' for efficiency
-        outfile << s.name << endl;
-        outfile << s.age << endl;
-        outfile << s.phoneNumber << endl;
-        outfile << s.idNumber << endl;
+    Student* current = head;
+    while (current != nullptr) { // Added 'const' & '&' for efficiency
+        outfile << current->name << endl;
+        outfile << current->age << endl;
+        outfile << current->phoneNumber << endl;
+        outfile << current->idNumber << endl;
+        current = current->next;
     }
 }
-void loadFromFile(vector<Student> &students) {
+void loadFromFile(Student* &head) {
     ifstream infile("students.txt");
     if (!infile) return;
     string name, phoneNumber, idNumber;
@@ -89,7 +121,9 @@ void loadFromFile(vector<Student> &students) {
         infile.ignore();
         getline(infile, phoneNumber);
         getline(infile, idNumber);
-        Student s(name, age, phoneNumber, idNumber);
-        students.push_back(s);
+
+        // Create new node and link it
+        Student* s = new Student(name, age, phoneNumber, idNumber);
+        addStudent(head, s);
     }
 }
