@@ -127,3 +127,14 @@ void loadFromFile(Student* &head) {
         addStudent(head, s);
     }
 }
+
+void deleteAll(Student* &head) {
+    Student* current = head;
+    while (current != nullptr) {
+        Student* temp = current;
+        current = current->next;
+        delete temp;
+    }
+    head = nullptr;
+    cout << "Memory Cleaned up" << endl;
+}

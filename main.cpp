@@ -77,5 +77,6 @@ int main() {
                 break;
         }
     }
+    deleteAll(head);
     return 0;
 }

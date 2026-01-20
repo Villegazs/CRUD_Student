@@ -30,6 +30,6 @@ void deleteStudent(Student* &head, std::string id);
 void updateStudent(Student* s);
 void saveToFile(Student* head);
 void loadFromFile(Student* &head);
-
+void deleteAll(Student* &head);
 #endif //CRUD_STUDENT_STUDENT_H
 
