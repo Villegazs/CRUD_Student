@@ -1,0 +1,25 @@
+﻿# Default ignored files
+/shelf/
+/workspace.xml
+# Ignored default folder with query files
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+
+# --- JetBrains / CLion specific ---
+.idea/
+*.iml
+cmake-build-*/
+.DS_Store
+
+# --- Compiled Files ---
+# If your executable ends up in the root, ignore it (e.g., on Windows .exe)
+*.exe
+*.o
+
+# --- Runtime Data ---
+# Ignore the database file so your testing data doesn't get uploaded
+students.txt
